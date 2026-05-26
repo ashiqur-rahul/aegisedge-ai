@@ -1,0 +1,42 @@
+policies:
+  default:
+    description: Default balanced production policy.
+    hard_constraints:
+      max_latency_ms: 125
+      min_reliability: 0.75
+      max_cost_per_1k: 0.06
+      max_carbon_g_per_1k: 12.0
+      max_temperature_c: 84
+    actions:
+      allow_fallback: true
+      allow_cloud_burst: true
+      allow_failover: true
+      require_explanation: true
+
+  green_ai:
+    description: Carbon-first operating policy for low-emission deployment windows.
+    hard_constraints:
+      max_latency_ms: 160
+      min_reliability: 0.70
+      max_cost_per_1k: 0.08
+      max_carbon_g_per_1k: 6.0
+      max_temperature_c: 82
+    actions:
+      allow_fallback: true
+      allow_cloud_burst: false
+      allow_failover: true
+      require_explanation: true
+
+  latency_critical:
+    description: Low-latency policy for real-time inference.
+    hard_constraints:
+      max_latency_ms: 70
+      min_reliability: 0.85
+      max_cost_per_1k: 0.12
+      max_carbon_g_per_1k: 18.0
+      max_temperature_c: 84
+    actions:
+      allow_fallback: false
+      allow_cloud_burst: true
+      allow_failover: true
+      require_explanation: true

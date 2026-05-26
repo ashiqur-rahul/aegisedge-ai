@@ -1,0 +1,29 @@
+workloads:
+  real_time_vision:
+    model_name: mobilenetv2
+    request_rps: 260
+    max_latency_ms: 75
+    objective: latency_first
+    policy: latency_critical
+    business_criticality: high
+  green_batch_embeddings:
+    model_name: bert_base
+    request_rps: 90
+    max_latency_ms: 180
+    objective: carbon_first
+    policy: green_ai
+    business_criticality: medium
+  balanced_api_serving:
+    model_name: efficientnet_b0
+    request_rps: 180
+    max_latency_ms: 125
+    objective: balanced
+    policy: default
+    business_criticality: medium
+  edge_llm_assistant:
+    model_name: llama_edge_1b
+    request_rps: 45
+    max_latency_ms: 220
+    objective: cost_first
+    policy: default
+    business_criticality: high

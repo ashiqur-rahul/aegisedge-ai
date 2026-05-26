@@ -1,0 +1,10 @@
+roles:
+  viewer: {can_route: true, can_execute: false, can_override_policy: false, can_deploy: false}
+  operator: {can_route: true, can_execute: true, can_override_policy: false, can_deploy: true}
+  admin: {can_route: true, can_execute: true, can_override_policy: true, can_deploy: true}
+rules:
+  block_remote_cloud_for_sensitive_workloads: true
+  require_green_policy_for_carbon_crisis: true
+  max_execute_risk: medium
+  require_runbook_for_incidents: true
+sensitive_regions: [Virginia]

@@ -1,0 +1,41 @@
+models:
+  mobilenetv2:
+    family: vision
+    task: image_classification
+    size_mb: 14
+    parameters_m: 3.5
+    accuracy_score: 0.715
+    memory_required_gb: 2
+    preferred_runtime: onnxruntime
+    latency_sensitivity: high
+    carbon_sensitivity: medium
+  efficientnet_b0:
+    family: vision
+    task: image_classification
+    size_mb: 21
+    parameters_m: 5.3
+    accuracy_score: 0.774
+    memory_required_gb: 3
+    preferred_runtime: onnxruntime
+    latency_sensitivity: medium
+    carbon_sensitivity: medium
+  bert_base:
+    family: language
+    task: text_embedding
+    size_mb: 420
+    parameters_m: 110
+    accuracy_score: 0.842
+    memory_required_gb: 8
+    preferred_runtime: onnxruntime
+    latency_sensitivity: medium
+    carbon_sensitivity: high
+  llama_edge_1b:
+    family: language
+    task: generation
+    size_mb: 2100
+    parameters_m: 1000
+    accuracy_score: 0.790
+    memory_required_gb: 16
+    preferred_runtime: quantized_runtime
+    latency_sensitivity: medium
+    carbon_sensitivity: high

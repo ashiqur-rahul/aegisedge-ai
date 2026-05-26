@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+streamlit
+streamlit-autorefresh
+pandas
+numpy
+plotly
+pydantic
+pytest
+networkx
+psutil
+prometheus-client
+onnxruntime
+pyyaml

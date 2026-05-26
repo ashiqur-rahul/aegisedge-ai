@@ -1,0 +1,4 @@
+deployments:
+  ai-inference-api: {replicas: 3, cpu_request: 1.0, memory_request_gb: 2.0, gpu_required: false}
+  vision-inference-gpu: {replicas: 2, cpu_request: 2.0, memory_request_gb: 8.0, gpu_required: true}
+  batch-embedding-worker: {replicas: 4, cpu_request: 1.5, memory_request_gb: 4.0, gpu_required: false}
